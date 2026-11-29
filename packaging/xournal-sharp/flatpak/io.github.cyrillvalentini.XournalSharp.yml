@@ -1,4 +1,4 @@
-# Flatpak of Xournal#. Build with packaging/xournal-sharp/make-flatpak.sh
+# Flatpak of Xournal#. Build with /run/build/xournal-sharp/packaging/xournal-sharp/make-flatpak.sh
 # Based on the Flathub manifest of Xournal++ (https://github.com/flathub/com.github.xournalpp.xournalpp).
 app-id: io.github.cyrillvalentini.XournalSharp
 runtime: org.gnome.Platform
@@ -147,10 +147,10 @@ modules:
       - rm -f /app/share/icons/hicolor/scalable/apps/com.github.xournalpp.xournalpp.svg
       - mv /app/share/mime/packages/com.github.xournalpp.xournalpp.xml /app/share/mime/packages/${FLATPAK_ID}.xml
       - ln -s xournalpp /app/bin/xournal-sharp
-      - install -Dm644 packaging/xournal-sharp/${FLATPAK_ID}.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
-      - install -Dm644 packaging/xournal-sharp/${FLATPAK_ID}-symbolic.svg /app/share/icons/hicolor/symbolic/apps/${FLATPAK_ID}-symbolic.svg
-      - install -Dm644 packaging/xournal-sharp/${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
-      - install -Dm644 packaging/xournal-sharp/flatpak/${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm644 /run/build/xournal-sharp/packaging/xournal-sharp/${FLATPAK_ID}.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - install -Dm644 /run/build/xournal-sharp/packaging/xournal-sharp/${FLATPAK_ID}-symbolic.svg /app/share/icons/hicolor/symbolic/apps/${FLATPAK_ID}-symbolic.svg
+      - install -Dm644 /run/build/xournal-sharp/packaging/xournal-sharp/${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 /run/build/xournal-sharp/packaging/xournal-sharp/flatpak/${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
       - mkdir -p /app/extensions
     sources:
       # The committed state of this repository (make-flatpak.sh); XOURNAL_SHARP_REF picks another commit
