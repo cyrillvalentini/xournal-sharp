@@ -8,7 +8,7 @@ Build-Depends: debhelper-compat (= 13), cmake, ninja-build, help2man, gettext, d
  libgtk-4-dev (>= 4.14), libadwaita-1-dev (>= 1.6), libgtksourceview-5-dev,
  libpoppler-glib-dev, libxml2-dev, portaudio19-dev, libsndfile1-dev, liblua5.4-dev,
  libzip-dev, librsvg2-dev, libqpdf-dev (>= 10.6), zlib1g-dev
-Homepage: https://github.com/cyrillvalentini/xournalpp
+Homepage: https://github.com/cyrillvalentini/xournal-sharp
 
 Package: xournal-sharp
 Architecture: any

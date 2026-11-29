@@ -263,7 +263,7 @@ Section "Xournal#" SecXournalpp
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\XournalSharp" "DisplayName" "Xournal#"
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\XournalSharp" "DisplayVersion" "${XOURNALPP_VERSION}"
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\XournalSharp" "Publisher" "Cyrill Valentini (based on Xournal++)"
-	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\XournalSharp" "URLInfoAbout" "https://github.com/cyrillvalentini/xournalpp"
+	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\XournalSharp" "URLInfoAbout" "https://github.com/cyrillvalentini/xournal-sharp"
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\XournalSharp" "InstallLocation" '"$INSTDIR"'
 	WriteRegStr SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\XournalSharp" "UninstallString" '"$INSTDIR\Uninstall.exe"'
 	WriteRegDWORD SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\XournalSharp" "NoModify" 1

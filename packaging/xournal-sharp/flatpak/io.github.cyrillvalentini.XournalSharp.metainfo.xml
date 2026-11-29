@@ -24,8 +24,8 @@
     </p>
   </description>
   <launchable type="desktop-id">io.github.cyrillvalentini.XournalSharp.desktop</launchable>
-  <url type="homepage">https://github.com/cyrillvalentini/xournalpp</url>
-  <url type="bugtracker">https://github.com/cyrillvalentini/xournalpp/issues</url>
+  <url type="homepage">https://github.com/cyrillvalentini/xournal-sharp</url>
+  <url type="bugtracker">https://github.com/cyrillvalentini/xournal-sharp/issues</url>
   <content_rating type="oars-1.1"/>
   <supports>
     <control>pointing</control>

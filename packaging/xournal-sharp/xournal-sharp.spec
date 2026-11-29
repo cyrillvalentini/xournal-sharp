@@ -1,4 +1,4 @@
-# Xournal#: Xournal++ on GTK 4 and libadwaita, from https://github.com/cyrillvalentini/xournalpp
+# Xournal#: Xournal++ on GTK 4 and libadwaita, from https://github.com/cyrillvalentini/xournal-sharp
 # (branch xournal-sharp-gtk4; the GTK 3 build lives on the branch modern-ui)
 #
 # Installs next to the regular xournalpp package without conflicts:
@@ -19,7 +19,7 @@ Release:        1.modernui%{?dist}
 Summary:        Xournal# - handwritten notes and PDF annotation with a GNOME look
 
 License:        GPL-2.0-or-later
-URL:            https://github.com/cyrillvalentini/xournalpp
+URL:            https://github.com/cyrillvalentini/xournal-sharp
 Source0:        %{name}-%{version}.tar.gz
 
 BuildRequires:  cmake

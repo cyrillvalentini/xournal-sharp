@@ -140,7 +140,7 @@ modules:
       - -DXOURNALPP_CONFIG_FOLDER=xournal-sharp
       - -DXOURNALPP_APP_NAME=Xournal#
       - -DXOURNALPP_VERSION=1.4.2-gtk4
-      - -DXOURNALPP_SOURCE_URL=https://github.com/cyrillvalentini/xournalpp
+      - -DXOURNALPP_SOURCE_URL=https://github.com/cyrillvalentini/xournal-sharp
     post-install:
       # Desktop integration under the app ID instead of the regular Xournal++ one
       - rm -rf /app/share/applications /app/share/metainfo /app/share/thumbnailers /app/bin/xournalpp-thumbnailer

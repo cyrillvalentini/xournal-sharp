@@ -54,7 +54,7 @@ Xournal# needs **GTK ≥ 4.14** and **libadwaita ≥ 1.6**, so a recent distribu
 | Fedora 41 or newer | `xournal-sharp-*.rpm` | built and tested on Fedora 45 |
 | Debian 13 "trixie" or newer, Ubuntu 25.04 or newer | `xournal-sharp_*.deb` | built on Debian 13; Ubuntu 24.04 LTS is too old (libadwaita 1.5) |
 
-Download the package from the [Releases](https://github.com/cyrillvalentini/xournalpp/releases) page and install it:
+Download the package from the [Releases](https://github.com/cyrillvalentini/xournal-sharp/releases) page and install it:
 
 ```bash
 # Fedora

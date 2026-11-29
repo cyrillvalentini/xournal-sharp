@@ -65,7 +65,7 @@ jobs:
             -DXOURNALPP_CONFIG_FOLDER=xournal-sharp \
             "-DXOURNALPP_APP_NAME=Xournal#" \
             -DXOURNALPP_VERSION=${{ steps.version.outputs.version }} \
-            -DXOURNALPP_SOURCE_URL=https://github.com/cyrillvalentini/xournalpp \
+            -DXOURNALPP_SOURCE_URL=https://github.com/cyrillvalentini/xournal-sharp \
             -DXOURNALPP_ICON_SVG="$PWD/packaging/xournal-sharp/io.github.cyrillvalentini.XournalSharp.svg"
           cmake --build build --target translations
           cmake --build build
