@@ -1,5 +1,5 @@
 # Builds the Xournal# Windows installer (MSYS2 UCRT64, GTK 4 / libadwaita).
-# Run it from the Actions tab ("Run workflow"); a push of this workflow's branch or of a v*-gtk4 tag runs it too.
+# Run it from the Actions tab ("Run workflow"); creating a v*-gtk4 tag (e.g. for a release) runs it too.
 # The installer is attached to the run as an artifact.
 
 name: Xournal# Windows installer
@@ -7,8 +7,6 @@ name: Xournal# Windows installer
 on:
   workflow_dispatch:
   push:
-    branches:
-      - flatpak-windows
     tags:
       - 'v*-gtk4'
 
