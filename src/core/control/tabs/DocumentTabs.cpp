@@ -602,8 +602,10 @@ void DocumentTabs::saveSession() {
         originalList.push_back(s.c_str());
     }
     g_key_file_set_string_list(kf, SESSION_GROUP, "originals", originalList.data(), originalList.size());
-    g_key_file_set_boolean_list(kf, SESSION_GROUP, "drafts", drafts.data(), drafts.size());
-    g_key_file_set_integer_list(kf, SESSION_GROUP, "pages", pages.data(), pages.size());
+    if (!files.empty()) {  // (GLib rejects the empty vectors' null data; no keys reads back as no documents)
+        g_key_file_set_boolean_list(kf, SESSION_GROUP, "drafts", drafts.data(), drafts.size());
+        g_key_file_set_integer_list(kf, SESSION_GROUP, "pages", pages.data(), pages.size());
+    }
     g_key_file_set_integer(kf, SESSION_GROUP, "active", activeIndex);
     GError* err = nullptr;
     if (!g_key_file_save_to_file(kf, char_cast(sessionFile().u8string().c_str()), &err)) {
