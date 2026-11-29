@@ -23,7 +23,7 @@ override_dh_auto_configure:
 		-DXOURNALPP_CONFIG_FOLDER=xournal-sharp \
 		-DXOURNALPP_APP_NAME="Xournal#" \
 		-DXOURNALPP_VERSION=$(subst ~,-,$(DEB_VERSION_UPSTREAM)) \
-		-DXOURNALPP_SOURCE_URL=https://github.com/cyrillvalentini/xournalpp
+		-DXOURNALPP_SOURCE_URL=https://github.com/cyrillvalentini/xournal-sharp
 
 override_dh_auto_install:
 	dh_auto_install
