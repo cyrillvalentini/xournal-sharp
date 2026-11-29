@@ -1,4 +1,4 @@
-# Flatpak of Xournal#. Build with /run/build/xournal-sharp/packaging/xournal-sharp/make-flatpak.sh
+# Flatpak of Xournal#. Build with packaging/xournal-sharp/make-flatpak.sh
 # Based on the Flathub manifest of Xournal++ (https://github.com/flathub/com.github.xournalpp.xournalpp).
 app-id: io.github.cyrillvalentini.XournalSharp
 runtime: org.gnome.Platform
