@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.cyrillvalentini.XournalSharp</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <name>Xournal#</name>
+  <summary>Take handwritten notes and annotate PDFs</summary>
+  <developer id="io.github.cyrillvalentini">
+    <name>Cyrill Valentini</name>
+  </developer>
+  <description>
+    <p>
+      Xournal# is a build of Xournal++ on GTK 4 and libadwaita with a GNOME look: Adwaita style, symbolic icons, the
+      desktop's accent colour and automatic light/dark switching, a sidebar like GNOME's document viewer and
+      GNOME-style dialogs.
+    </p>
+    <p>
+      It opens several documents in tabs, reopens them at the next start, keeps drafts of unsaved changes in case of a
+      crash, and opens and exports notes of the Saber note app (.sba).
+    </p>
+    <p>
+      This is an experiment, written largely by an AI coding assistant. It is not affiliated with the Xournal++
+      project.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.cyrillvalentini.XournalSharp.desktop</launchable>
+  <url type="homepage">https://github.com/cyrillvalentini/xournalpp</url>
+  <url type="bugtracker">https://github.com/cyrillvalentini/xournalpp/issues</url>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <releases>
+    <release version="1.4.2" date="2026-11-28">
+      <description>
+        <p>Tabs, session restore and drafts that survive a crash; autosave interval in seconds.</p>
+      </description>
+    </release>
+  </releases>
+</component>

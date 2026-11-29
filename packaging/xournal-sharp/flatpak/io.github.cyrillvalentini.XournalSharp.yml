@@ -1,0 +1,159 @@
+# Flatpak of Xournal#. Build with packaging/xournal-sharp/make-flatpak.sh
+# Based on the Flathub manifest of Xournal++ (https://github.com/flathub/com.github.xournalpp.xournalpp).
+app-id: io.github.cyrillvalentini.XournalSharp
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: xournal-sharp
+rename-mime-icons:
+  - application-x-xopp
+  - application-x-xopt
+  - application-x-xojpp
+
+add-extensions:
+  # Optional full TeX Live for the LaTeX tool: flatpak install org.freedesktop.Sdk.Extension.texlive//26.08
+  org.freedesktop.Sdk.Extension.texlive:
+    directory: extensions
+    subdirectories: true
+    no-autodownload: true
+    autodelete: true
+    version: '26.08'
+
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  # Documents are reopened by their path at the next start (session restore), and drafts remember where a document
+  # belongs: this needs access to the files themselves, not just the ones picked in the file dialog
+  - --filesystem=home
+  - --filesystem=/media
+  - --filesystem=/run/media
+  - --filesystem=xdg-run/gvfs
+  - --filesystem=xdg-run/gvfsd
+  - --talk-name=org.gtk.vfs.*
+  # Audio recordings
+  - --socket=pulseaudio
+  - --env=TEXMFVAR=$XDG_CACHE_HOME/texmf-var
+  - --env=PATH=/app/bin:/app/extensions/bin:/app/extensions/bin/x86_64-linux:/app/extensions/bin/aarch64-linux:/usr/bin
+
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /lib/cmake
+  - /man
+  - /share/doc
+  - /share/gtk-doc
+  - /share/man
+  - /share/pkgconfig
+  - '*.la'
+  - '*.a'
+
+modules:
+  - name: lua
+    buildsystem: simple
+    build-commands:
+      - make -j $FLATPAK_BUILDER_N_JOBS CFLAGS="$CFLAGS -fPIC -DLUA_USE_LINUX" linux
+      - make INSTALL_TOP=/app install
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://www.lua.org/ftp/lua-5.4.9.tar.gz
+        sha256: 2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6
+
+  - name: poppler
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_LIBDIR=/app/lib
+      - -DCMAKE_INSTALL_INCLUDEDIR=/app/include
+      - -DENABLE_QT5=OFF
+      - -DENABLE_QT6=OFF
+      - -DENABLE_CPP=OFF
+      - -DENABLE_BOOST=OFF
+      - -DENABLE_LIBOPENJPEG=openjpeg2
+      - -DENABLE_GPGME=OFF
+      - -DBUILD_GTK_TESTS=OFF
+      - -DBUILD_CPP_TESTS=OFF
+      - -DBUILD_MANUAL_TESTS=OFF
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://poppler.freedesktop.org/poppler-26.11.0.tar.xz
+        sha256: 41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb
+
+  - name: poppler-data
+    buildsystem: cmake-ninja
+    sources:
+      - type: archive
+        url: https://poppler.freedesktop.org/poppler-data-0.4.12.tar.gz
+        sha256: c835b640a40ce357e1b83666aabd95edffa24ddddd49b8daff63adb851cdab74
+
+  - name: libzip
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_LIBDIR=/app/lib
+      - -DCMAKE_INSTALL_INCLUDEDIR=/app/include
+      - -DBUILD_TOOLS=OFF
+      - -DBUILD_REGRESS=OFF
+      - -DBUILD_EXAMPLES=OFF
+      - -DBUILD_DOC=OFF
+    sources:
+      - type: archive
+        url: https://libzip.org/download/libzip-1.12.1.tar.xz
+        sha256: c40062022a1963c80573d48f6070792297cecd7c6bffe3aefcac0d8b9bee8913
+
+  - name: portaudio
+    buildsystem: autotools
+    config-opts:
+      - --enable-cxx
+    make-args:
+      - -j1
+    sources:
+      - type: archive
+        url: https://github.com/PortAudio/portaudio/archive/refs/tags/v19.7.0.tar.gz
+        sha256: 5af29ba58bbdbb7bbcefaaecc77ec8fc413f0db6f4c4e286c40c3e1b83174fa0
+
+  - name: qpdf
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DBUILD_DOC=OFF
+      - -DBUILD_STATIC_LIBS=OFF
+    cleanup:
+      - /bin
+    sources:
+      - type: archive
+        url: https://github.com/qpdf/qpdf/releases/download/v12.4.2/qpdf-12.4.2.tar.gz
+        sha256: 8a58af5b6141319287c1883bec8bd1bd545b7567b7fc5e6ce5d25a1c85f36397
+
+  - name: xournal-sharp
+    buildsystem: cmake-ninja
+    builddir: true
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DXOURNALPP_APP_ID=io.github.cyrillvalentini.XournalSharp
+      - -DXOURNALPP_CONFIG_FOLDER=xournal-sharp
+      - -DXOURNALPP_APP_NAME=Xournal#
+      - -DXOURNALPP_VERSION=1.4.2-gtk4
+      - -DXOURNALPP_SOURCE_URL=https://github.com/cyrillvalentini/xournalpp
+    post-install:
+      # Desktop integration under the app ID instead of the regular Xournal++ one
+      - rm -rf /app/share/applications /app/share/metainfo /app/share/thumbnailers /app/bin/xournalpp-thumbnailer
+      - rm -f /app/share/icons/hicolor/scalable/apps/com.github.xournalpp.xournalpp.svg
+      - mv /app/share/mime/packages/com.github.xournalpp.xournalpp.xml /app/share/mime/packages/${FLATPAK_ID}.xml
+      - ln -s xournalpp /app/bin/xournal-sharp
+      - install -Dm644 packaging/xournal-sharp/${FLATPAK_ID}.svg /app/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - install -Dm644 packaging/xournal-sharp/${FLATPAK_ID}-symbolic.svg /app/share/icons/hicolor/symbolic/apps/${FLATPAK_ID}-symbolic.svg
+      - install -Dm644 packaging/xournal-sharp/${FLATPAK_ID}.desktop /app/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 packaging/xournal-sharp/flatpak/${FLATPAK_ID}.metainfo.xml /app/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - mkdir -p /app/extensions
+    sources:
+      # The committed state of this repository (make-flatpak.sh); XOURNAL_SHARP_REF picks another commit
+      - type: git
+        path: ../../..
+        branch: HEAD
