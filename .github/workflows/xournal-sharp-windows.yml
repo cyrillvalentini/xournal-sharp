@@ -1,0 +1,89 @@
+# Builds the Xournal# Windows installer (MSYS2 UCRT64, GTK 4 / libadwaita).
+# Run it from the Actions tab ("Run workflow"); a push of this workflow's branch or of a v*-gtk4 tag runs it too.
+# The installer is attached to the run as an artifact.
+
+name: Xournal# Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - flatpak-windows
+    tags:
+      - 'v*-gtk4'
+
+jobs:
+  windows:
+    name: Windows installer (x86_64)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install MSYS2 and dependencies
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          pacboy: >-
+            toolchain:p
+            cmake:p
+            ninja:p
+            gettext:p
+            gtk4:p
+            libadwaita:p
+            adwaita-icon-theme:p
+            poppler:p
+            librsvg:p
+            libsndfile:p
+            libzip:p
+            portaudio:p
+            lua:p
+            gtksourceview5:p
+            qpdf:p
+            zstd:p
+            imagemagick:p
+            nsis:p
+          install: >-
+            make
+
+      - name: Version
+        id: version
+        run: |
+          version=$(sed -n 's/^Version: *//p' packaging/xournal-sharp/xournal-sharp.spec | tr '~' '-')
+          echo "Version $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DXOURNALPP_APP_ID=io.github.cyrillvalentini.XournalSharp \
+            -DXOURNALPP_CONFIG_FOLDER=xournal-sharp \
+            "-DXOURNALPP_APP_NAME=Xournal#" \
+            -DXOURNALPP_VERSION=${{ steps.version.outputs.version }} \
+            -DXOURNALPP_SOURCE_URL=https://github.com/cyrillvalentini/xournalpp \
+            -DXOURNALPP_ICON_SVG="$PWD/packaging/xournal-sharp/io.github.cyrillvalentini.XournalSharp.svg"
+          cmake --build build --target translations
+          cmake --build build
+
+      - name: Create installer
+        run: packaging/xournal-sharp/windows/package.sh build ${{ steps.version.outputs.version }}
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v6
+        with:
+          name: xournal-sharp-${{ steps.version.outputs.version }}-windows-setup
+          path: build/xournal-sharp-*-windows-setup.exe
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Upload portable folder
+        uses: actions/upload-artifact@v6
+        with:
+          name: xournal-sharp-${{ steps.version.outputs.version }}-windows-portable
+          path: build/dist
+          if-no-files-found: error
